@@ -26,6 +26,8 @@
 
 当前优先验证本地 RTSP，经 VPN 从美国取流。请先执行 [RTSP 与 VPN 逐步测试](docs/rtsp-vpn-test.md)，本地成功后再继续跨境；开放平台作为替代路径保留。
 
+确定视频参数、跨境效果和录像需求时，使用 [三项现场操作与结果表](docs/three-item-field-test.md)，按 A/B/C 顺序执行并填写结果。
+
 1. [系统架构与模式设计](docs/architecture.md)：职责、时序、模式切换、录像与远距离部署。
 2. [萤石接入与计费操作](docs/ezviz-access.md)：App、电脑客户端、开放平台授权、API 验证、收费核查。
 3. [部署准备与验收](docs/deployment.md)：系统选择、安装基础组件、目标机测试与分阶段上线。
