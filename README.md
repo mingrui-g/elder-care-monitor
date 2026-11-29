@@ -24,7 +24,7 @@
 
 ## 文档导航
 
-当前先按 [本地前四步简明说明](docs/local-first-four-steps.md) 操作，到 VLC 直播/参数为止；暂不进入录像、码率或跨境测试。
+先按 [本地前四步简明说明](docs/local-first-four-steps.md) 确认中国 VLC 直播，再按 [美国连接验证](docs/us-live-view-test.md) 测跨境实时画面；当前不进入录像、码率或 AI。
 
 当前优先验证本地 RTSP，经 VPN 从美国取流。请先执行 [RTSP 与 VPN 逐步测试](docs/rtsp-vpn-test.md)，本地成功后再继续跨境；开放平台作为替代路径保留。
 
