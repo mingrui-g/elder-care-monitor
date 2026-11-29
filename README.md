@@ -24,6 +24,8 @@
 
 ## 文档导航
 
+当前先按 [本地前四步简明说明](docs/local-first-four-steps.md) 操作，到 VLC 直播/参数为止；暂不进入录像、码率或跨境测试。
+
 当前优先验证本地 RTSP，经 VPN 从美国取流。请先执行 [RTSP 与 VPN 逐步测试](docs/rtsp-vpn-test.md)，本地成功后再继续跨境；开放平台作为替代路径保留。
 
 确定视频参数、跨境效果和录像需求时，使用 [三项现场操作与结果表](docs/three-item-field-test.md)，按 A/B/C 顺序执行并填写结果。
