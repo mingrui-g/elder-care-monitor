@@ -1,12 +1,12 @@
 # 中国到美国直播验证：步骤目录
 
-已确认：中国临时笔记本 Windows 10/11，美国测试电脑 Ubuntu/Linux。先用现有设备验证，当前只到美国 VLC 实时画面，不录视频、算码率或部署 AI。实际连接尚未测试成功。
+已确认：中国临时笔记本和美国当前测试电脑均为 Windows 10/11；后续正式系统仍采用 Ubuntu。先用现有设备验证，当前只到美国 VLC 实时画面，不录视频、算码率或部署 AI。实际连接尚未测试成功。
 
 先完成 [中国本地直播](elder-local-live-view.md)。下面每个大步骤独立一个文件，按顺序打开：
 
 | 步骤 | 谁操作 | 独立说明 |
 | --- | --- | --- |
-| 00 | 美国用户 | [Ubuntu 系统与权限要求](connection/00-ubuntu-requirements.md) |
+| 00 | 美国用户 | [Windows 测试系统与权限要求](connection/00-windows-requirements.md) |
 | 01 | 美国用户 | [安装 VLC 和测试工具](connection/01-us-tools.md) |
 | 02 | 家属协助中国端；美国用户 | [两端安装并登录 Tailscale](connection/02-tailscale-login.md) |
 | 03 | 家属或熟悉电脑的人在中国端 | [临时网关教程与一键入口](connection/03-china-gateway.md) |

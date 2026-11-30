@@ -1,6 +1,8 @@
 # 00 美国 Ubuntu 的要求
 
-本轮只是网络连接和 VLC 直播验证，不是部署 AI。推荐已有的 Ubuntu 22.04 LTS 或 24.04 LTS 桌面版；新安装优先 24.04。现有版本能满足下面条件时，不需为了本轮重装。
+此页保留供后续 Ubuntu 正式系统参考。当前美国测试改用 Windows，请从 [Windows 测试要求](00-windows-requirements.md) 开始，不按本页安装或改系统。
+
+以下是后续 Ubuntu 的基础视频连接条件，不代表完整 AI 部署要求。推荐 Ubuntu 22.04 LTS 或 24.04 LTS 桌面版；正式新安装优先 24.04。完整系统配置见部署文档。
 
 | 要求 | 原因 |
 | --- | --- |
@@ -14,4 +16,4 @@
 
 确认系统可打开终端（Ctrl+Alt+T），可在“设置 → 关于”查看 Ubuntu 版本。 sudo 要求密码时输入不显示字符是正常的。若没有 sudo 权限，请管理员安装，不改系统策略绕过。
 
-下一步：[01 安装 VLC 和测试工具](01-us-tools.md)。[连接目录](../us-live-view-test.md)。
+正式系统见 [部署文档](../deployment.md)。当前 Windows 测试见 [连接目录](../us-live-view-test.md)。

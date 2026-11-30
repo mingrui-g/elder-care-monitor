@@ -1,15 +1,15 @@
 # 06 美国 VLC 播放并验证中国直播
 
-需先完成 [网络连接检查](05-us-network-check.md)。打开美国 Ubuntu 的 VLC，按 Ctrl+N，粘贴中国现场已经验证成功的视频地址。仍使用摄像头的中国内网 IP和原路径，不换成中国笔记本的 Tailscale IP或公网 IP。
+需先完成 [网络连接检查](05-us-network-check.md)。打开美国 Windows 的 VLC，按 Ctrl+N，粘贴中国现场已经验证成功的视频地址。仍使用摄像头的中国内网 IP和原路径，不换成中国笔记本的 Tailscale IP或公网 IP。
 
-认证时输入摄像头本地用户名和密码，不是 Ubuntu 密码或 VPN 账号。优先 RTSP over TCP：在显示更多选项可用时加入 :rtsp-tcp，或使用高级 RTSP TCP 选项，具体菜单因版本不同。
+认证时输入摄像头本地用户名和密码，不是 Windows 密码或 VPN 账号。优先 RTSP over TCP：在显示更多选项可用时加入 :rtsp-tcp，或使用高级 RTSP TCP 选项，具体菜单因版本不同。
 
 看到房间后，请现场老人安全地挥手，确认美国画面中有对应动作。保持播放约 5–10 分钟，记录是否冻结/断线。到这里停止，不开始录像、码率或 AI 测试。当前目标设备未实测成功。
 
 ```text
 中国本地 VLC：成功 / 未成功
 美国 ping 中国笔记本：成功 / 失败；direct / relay / 未知
-美国到摄像头 TCP 554：succeeded / refused / timeout
+美国到摄像头 TCP 554：TcpTestSucceeded=True / False
 美国 VLC：有实时画面 / 无画面；5–10 分钟是否冻结或断线
 ```
 
