@@ -1,45 +1,47 @@
 # 先学会本地看视频：只做前四步
 
-当前边界：找到摄像头与本地凭证、安装 VLC、尝试看直播和查看参数；不开始录两分钟、估算码率或跨境测试。你先理解并练习电脑操作，现场老人只协助必要的设备信息。Windows 安装和地址输入尽量由你或熟悉电脑的人完成。
+目标：在中国现场 Windows 电脑上看到摄像头实时画面。家属先准备，老人按步骤点击；本轮不录视频、不算码率。
 
 现场教学使用 [给老人照着做的直播说明](elder-local-live-view.md)，家属先准备实际地址，再按表格一次指导一个动作。
 
-本地直播确认后，新增的 [美国连接验证](us-live-view-test.md) 单独执行，现场网络配置由家属或熟悉电脑的人负责。
+## 1. 家属准备地址和密码
 
-## 1. 官方菜单、IP 和密码
+电脑和摄像头连接同一个家中网络。家属确认摄像头真实内网 IP，把完整视频地址保存到现场电脑的文本文件中，只放一行，方便复制。
 
-“我的 → 工具 → 局域网设备预览 → 开始扫描”确实来自 [萤石官方较早教程](https://www.ezviz.com/cn/news/4152.html)，不是对所有当前 App 版本的保证。找不到时先记 App 名称、版本和可见菜单，不反复要求老人寻找不存在的按钮，也不重置设备。
+地址示例：`rtsp://192.168.1.50:554/ch1/main`。IP 要换成真实值；该路径对你的 C6C 尚未实测。这是填进 VLC 的视频地址，不是 PowerShell 命令。
 
-该教程要求手机与摄像头在同一局域网。你人在美国时，不能靠手机本地扫描找到中国摄像头；App 云直播可看也不代表本地发现可用。
+App 的“我的 → 工具 → 局域网设备预览”来自 [官方较早教程](https://www.ezviz.com/cn/news/4152.html)。当前版本找不到时，由家属核实菜单或路由器设备列表，不让老人猜 IP。
 
-看到的 `192.168.x.x`、`10.x.x.x` 等一般是内网 IP，正确，本轮就使用它。它不是设备序列号或美国能直接访问的公网地址。如果 App 不显示 IP，由能操作现场路由器的人从已连接设备列表查找，不要求老人猜测。
+准备摄像头本地凭证：用户名常见为 `admin`，密码可能是机身标签的验证码，或修改后的本地密码。不是 Wi-Fi、短信或萤石账号密码。密码只在现场电脑输入，不写进共享地址文件。
 
-“设备本地用户名和密码”是摄像头的访问凭证。用户名常见为 `admin`；未修改时密码可能是机身标签上写着 Verification Code/验证码的 6 位大写字母。不是短信验证码，也不是萤石账号密码。已修改本地/视频加密密码时可能需当前密码，不能一律用标签原码。
+部分 App 可在“摄像头设置 → 设备信息/关于 → 设备二维码/验证码”查看，见 [官方查找说明](https://m-support.ezviz.com/faq/article/Where-to-find-the-EZVIZ-device-verification-code)。
 
-部分 App 版本可在“摄像头设置 → 设备信息/关于 → 设备二维码/验证码”查看；这是 [官方查找说明](https://m-support.ezviz.com/faq/article/Where-to-find-the-EZVIZ-device-verification-code)，但不同版本和权限可能要求验证或没有入口。先记在哪找到，不把密码发到聊天。
+## 2. 安装并打开 VLC
 
-## 2. PowerShell 与 VLC 安装
+家属 [下载仓库 ZIP](https://github.com/mingrui-g/elder-care-monitor/archive/refs/heads/gmr.zip)，解压后进入 scripts，双击 `install-vlc.cmd`。两个 install-vlc 文件保持同目录。Windows 如询问安装权限，确认后等待。
 
-Windows 10/11 自带 Windows PowerShell，可按开始菜单搜索“Windows PowerShell”，本轮不需要装 PowerShell 7。Mac 的“终端”不是 Windows PowerShell，下面安装脚本不适用于 Mac。[微软说明](https://learn.microsoft.com/en-ca/previous-versions/powershell/scripting/windows-powershell/install/windows-powershell-system-requirements?view=powershell-7.3)。
+脚本安装后会打开 VLC。没出现播放器时，点击 Windows 开始菜单，搜索 `VLC`，点“VLC media player”。图标是橙白色交通锥，窗口暂时黑色正常。
 
-VLC 安装：在仓库页面 Code → Download ZIP，解压后打开 scripts 文件夹，双击 `install-vlc.cmd`。`install-vlc.cmd` 和 `install-vlc.ps1` 要保持在同一目录。下载链接也可用 [仓库 ZIP](https://github.com/mingrui-g/elder-care-monitor/archive/refs/heads/gmr.zip)，私有仓库需要登录你的 GitHub。
+首次启动若显示“隐私和网络访问策略”，点“继续”（Continue）进入播放器。Windows 10/11 自带 PowerShell，老人不用打开它；此脚本不适用于 Mac。
 
-脚本找到已装 VLC 就打开；否则从官方地址下载 VLC 3.0.24 的 64 位安装程序，核对官方 SHA256，调用安装程序后打开 VLC。Windows 可能需要你确认安装权限。没有 WinGet 也可用。执行策略设置仅限这次进程，不修改系统的长期策略；受管理电脑仍可能限制执行。
+脚本已检查语法和官方安装包校验，尚未在 Windows 实测安装。报错时由家属处理，也可从 [VLC 官方下载](https://www.videolan.org/vlc/download-windows.html) 安装。
 
-脚本不读取摄像头密码、不配置网络。下载失败时窗口保留错误，备用方式是 [VLC 官方 Windows 下载页](https://www.videolan.org/vlc/download-windows.html)。当前在 Mac 上检查脚本与官方文件信息，尚未在 Windows 执行实际安装，不保证中国现场下载速度。
+## 3. 在 VLC 输入地址并播放
 
-## 3. 视频地址填在哪里
+1. 打开家属准备的地址文本，选中那一行，右键“复制”。
+2. 回到 VLC，点顶部“媒体”→“打开网络串流”。也可按 Ctrl+N。
+3. 在打开的窗口选“网络”页，点“网络地址”输入框，右键“粘贴”。
+4. 确认框里是完整的 `rtsp://` 地址，点窗口下方“播放”。
+5. 若弹出用户名/密码框，输入摄像头本地凭证，点“确定”。没弹框就等画面。
 
-`rtsp://192.168.1.50:554/ch1/main` 是视频地址，不是 PowerShell 命令。打开 VLC → 媒体 → 打开网络串流，或按 Ctrl+N，把地址粘贴进输入框，点击播放。
+英文界面对应 Media → Open Network Stream → Network → Play。地址填在 VLC，不填在浏览器或命令窗口。
 
-其中 `192.168.1.50` 只是示例，要替换成摄像头真实内网 IP；`554` 是常见 RTSP 端口；`/ch1/main` 是其他萤石型号的 [官方常见路径](https://support.ezviz.com/faq/article/How-to-set-up-C6N-TY1-TY2-as-a-webcam)，对你的 4WF 固件尚未确认。不要把示例直接当你的设备地址。
+一直黑屏、报错或重复问密码时停下，告诉家属停在哪一步和错误文字，不反复改设置。
 
-弹出认证框时输入摄像头的本地凭证。没弹框或播放失败先记录错误，不让老人连续试密码、不关闭视频加密。电脑必须在中国摄像头同一局域网，或有另行验证的远程连接；美国现在直接输入这个 IP 通常不能播放。
+## 4. 确认画面会动，到这里结束
 
-## 4. 本轮只确认直播和查看信息
+连接成功会看到摄像头拍到的房间。请老人安全地轻轻挥手，电脑里也看到同样动作，就说明取得了实时画面。
 
-直播出现后，请现场人员正常走动，确认画面在更新。VLC“工具 → 编解码器信息”（通常 Ctrl+J）可查看编码、分辨率、帧率；缺失就记未知。到这里停，不录制或计算码率。
+参数由家属查看：“工具 → 编解码器信息”（Ctrl+J）。老人只需回报“看到画面、挥手会动”或“停在第几步”。
 
-你现在可以在自己的电脑先安装、打开 VLC，找到 Ctrl+N 的地址输入框，理解 IP 与密码含义。这可先学会；真正验证中国 C6C 需要现场同网电脑。
-
-回报仅需：你练习电脑的系统、App 名称/版本与菜单、是否找到摄像头 IP、本地凭证来源（不含值）、VLC 是否出现直播及脱敏错误。TRAE 工具失败属于助手执行环境问题，不等于现场操作失败；先确定报错出自哪个工具。
+本轮不录制、不算码率。美国连接另见 [独立流程](us-live-view-test.md)。
